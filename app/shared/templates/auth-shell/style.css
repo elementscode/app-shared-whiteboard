@@ -12,8 +12,8 @@
   flex-direction: column;
   justify-content: space-between;
   padding: var(--space-10);
-  color: #f6f1ff;
-  background-color: #2a1640;
+  color: var(--brand-50);
+  background-color: var(--brand-900);
   background-image:
     radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.13) 1px, transparent 0);
   background-size: 22px 22px;
@@ -43,7 +43,7 @@
   padding: var(--space-3) var(--space-4);
   font-size: var(--text-sm);
   line-height: 1.35;
-  color: #231a10;
+  color: var(--board-ink);
   border-radius: var(--radius-sm);
   box-shadow: 0 10px 24px rgb(0 0 0 / 0.28);
 }
@@ -75,7 +75,7 @@
   margin-top: 14px;
   padding: 1px 7px;
   border-radius: 999px;
-  color: #fff;
+  color: var(--white);
 }
 
 .auth-cursor.is-a {
@@ -98,7 +98,7 @@
   font-size: var(--text-3xl);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--white);
 }
 
 .auth-tagline p {
