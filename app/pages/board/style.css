@@ -272,7 +272,7 @@
 }
 
 .board-dock {
-  position: absolute;
+  position: fixed;
   right: 0;
   bottom: var(--space-4);
   left: 0;
@@ -316,7 +316,7 @@
 }
 
 .board-zoom {
-  position: absolute;
+  position: fixed;
   right: var(--space-4);
   bottom: calc(var(--space-4) + 3.6rem);
   z-index: 3;

@@ -1221,13 +1221,13 @@ function presence(members: Member[], ui: BoardUi, me: Member) {
         <p e:if={hint(ui)} class="board-hint">{hint(ui)}</p>
       </main>
 
-      <div class="board-zoom row" style="position: fixed">
+      <div class="board-zoom row">
         <Button variant="ghost" size="sm" icon label="Zoom out" onclick={() => onZoom(ui, 1 / 1.25)}><Icon name="minus"/></Button>
         <Button variant="ghost" size="sm" class="board-zoom-level" label="Fit board to screen" onclick={() => onFit(shapes, ui)}>{Math.round(ui.camera.zoom * 100)}%</Button>
         <Button variant="ghost" size="sm" icon label="Zoom in" onclick={() => onZoom(ui, 1.25)}><Icon name="plus"/></Button>
       </div>
 
-      <div class="board-dock" style="position: fixed">
+      <div class="board-dock">
         <div class="board-tools row" role="toolbar" aria-label="Drawing tools">
           <ToggleGroup value={ui.tool}
                        spacing={1}
