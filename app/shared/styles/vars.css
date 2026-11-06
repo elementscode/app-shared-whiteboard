@@ -16,8 +16,6 @@
     --accent-soft: var(--brand-50);
     --accent-ink: var(--white);
     --accent-edge: var(--brand-200);
-    --link-c: 0.123;
-    --link-h: 300;
 
     /* A board is paper in light and dark alike: the colors people drew
        with were picked against it. */
