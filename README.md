@@ -6,6 +6,8 @@
 
 Sticky notes, pen, shapes and arrows on shared boards, with named live cursors, real-time edits and per-person undo.
 
+Sketchmoor uses the `default` theme from @elements/ui.
+
 [Run this app on your machine](https://elements.dev/demos/01a0f3cc-bac6-7c63-807c-cad09fc8582f). Use this demo as inspiration, or as the starting point for your own app. Your agent creates a new app with this one as the scaffold, and you prompt it to add whatever features you want.
 
 ## How it's built
