@@ -1,0 +1,18 @@
+import "./style.css";
+import { Avatar, type AvatarSize } from "@elements/ui/avatar";
+
+/** A person's initials on their own color. */
+<PersonAvatar (
+  name: string,
+  color: string,
+  size: AvatarSize = "md",
+  fallback: string = "",
+  class: string = "",
+  title: string = "",
+)>
+  <Avatar alt={name}
+          fallback={fallback}
+          size={size}
+          class={["person-avatar", class].filter(Boolean).join(" ")}
+          attrs={{ style: `--person-color: ${color}`, title: title || undefined }}/>
+</PersonAvatar>

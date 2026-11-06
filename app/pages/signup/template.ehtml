@@ -3,6 +3,11 @@ import { redirect } from "@elements/app";
 import favicon from "#app/shared/assets/favicons/favicon.svg";
 import { AuthShell } from "#app/shared/templates/auth-shell";
 import { signup, MIN_PASSWORD } from "#app/shared/services/auth";
+import { Alert } from "@elements/ui/alert";
+import { Button } from "@elements/ui/button";
+import { Field } from "@elements/ui/field";
+import { Icon } from "@elements/ui/icon";
+import { Input } from "@elements/ui/input";
 
 interface SignupForm {
   name: string;
@@ -36,45 +41,36 @@ function onSubmit(form: SignupForm, next: string) {
         <form class="stack" onsubmit={() => onSubmit(form, next)}>
           <h1>Create an account</h1>
 
-          <p e:if={form.error} class="callout is-danger" role="alert">{form.error}</p>
+          <Alert e:if={form.error} variant="danger" description={form.error}>
+            <Icon name="alert-circle"/>
+          </Alert>
 
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name"
-                   name="name"
+          <Field label="Name" description="Shown beside your cursor on a board.">
+            <Input name="name"
                    value={form.name}
-                   autocomplete="name"
                    placeholder="Ada Lovelace"
-                   required>
-            <small class="hint">Shown beside your cursor on a board.</small>
-          </div>
+                   required
+                   attrs={{ autocomplete: "name" }}/>
+          </Field>
 
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email"
+          <Field label="Email">
+            <Input type="email"
                    name="email"
-                   type="email"
                    value={form.email}
-                   autocomplete="email"
-                   autocapitalize="none"
-                   spellcheck={false}
                    placeholder="ada@example.com"
-                   required>
-          </div>
+                   required
+                   attrs={{ autocomplete: "email", autocapitalize: "none", spellcheck: "false" }}/>
+          </Field>
 
-          <div class="field">
-            <label for="password">Password</label>
-            <input id="password"
+          <Field label="Password" description={`At least ${MIN_PASSWORD} characters.`}>
+            <Input type="password"
                    name="password"
-                   type="password"
                    value={form.password}
-                   autocomplete="new-password"
-                   minlength={MIN_PASSWORD}
-                   required>
-            <small class="hint">At least {MIN_PASSWORD} characters.</small>
-          </div>
+                   required
+                   attrs={{ autocomplete: "new-password", minlength: MIN_PASSWORD }}/>
+          </Field>
 
-          <button type="submit" class="is-primary is-block">Create account</button>
+          <Button type="submit" variant="primary" block>Create account</Button>
 
           <p class="text-sm">Have an account? <a href={next === "/" ? "/signin" : `/signin?next=${encodeURIComponent(next)}`}>Sign in</a></p>
         </form>

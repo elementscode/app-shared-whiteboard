@@ -1,0 +1,7 @@
+/* Each person has a color of their own: their cursor, their name tag and
+   the fill behind their initials. */
+.person-avatar .avatar-fallback {
+  background: var(--person-color);
+  color: var(--white);
+  font-weight: var(--weight-semibold);
+}

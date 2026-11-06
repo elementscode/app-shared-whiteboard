@@ -2,7 +2,14 @@ import "./style.css";
 import { redirect } from "@elements/app";
 import favicon from "#app/shared/assets/favicons/favicon.svg";
 import { AuthShell } from "#app/shared/templates/auth-shell";
+import { PersonAvatar } from "#app/shared/templates/person-avatar";
 import { signin } from "#app/shared/services/auth";
+import { Alert } from "@elements/ui/alert";
+import { Button } from "@elements/ui/button";
+import { Field } from "@elements/ui/field";
+import { Icon } from "@elements/ui/icon";
+import { Input } from "@elements/ui/input";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@elements/ui/item";
 
 interface SigninForm {
   email: string;
@@ -57,32 +64,28 @@ function onUseLogin(form: SigninForm, login: DemoLogin, next: string) {
         <form class="stack" onsubmit={() => onSubmit(form, next)}>
           <h1>Sign in</h1>
 
-          <p e:if={form.error} class="callout is-danger" role="alert">{form.error}</p>
+          <Alert e:if={form.error} variant="danger" description={form.error}>
+            <Icon name="alert-circle"/>
+          </Alert>
 
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email"
+          <Field label="Email">
+            <Input type="email"
                    name="email"
-                   type="email"
                    value={form.email}
-                   autocomplete="email"
-                   autocapitalize="none"
-                   spellcheck={false}
                    placeholder="ada@sketchmoor.dev"
-                   required>
-          </div>
+                   required
+                   attrs={{ autocomplete: "email", autocapitalize: "none", spellcheck: "false" }}/>
+          </Field>
 
-          <div class="field">
-            <label for="password">Password</label>
-            <input id="password"
+          <Field label="Password">
+            <Input type="password"
                    name="password"
-                   type="password"
                    value={form.password}
-                   autocomplete="current-password"
-                   required>
-          </div>
+                   required
+                   attrs={{ autocomplete: "current-password" }}/>
+          </Field>
 
-          <button type="submit" class="is-primary is-block">Sign in</button>
+          <Button type="submit" variant="primary" block>Sign in</Button>
 
           <p class="text-sm">New here? <a href={next === "/" ? "/signup" : `/signup?next=${encodeURIComponent(next)}`}>Create an account</a></p>
         </form>
@@ -90,18 +93,20 @@ function onUseLogin(form: SigninForm, login: DemoLogin, next: string) {
         <section class="signin-demo stack is-sm">
           <h2>Demo accounts · password <code>{DEMO_PASSWORD}</code></h2>
 
-          <ul class="signin-logins stack is-xs">
-            <li e:for={login of DEMO_LOGINS}>
-              <button type="button" class="signin-login" onclick={() => onUseLogin(form, login, next)}>
-                <span class="signin-avatar" style={{ background: login.color }}>{login.name[0]}</span>
-                <span class="signin-who">
-                  {login.name}
-                  <small>{login.email}</small>
-                </span>
-                <span class="signin-use">Sign in →</span>
-              </button>
-            </li>
-          </ul>
+          <ItemGroup label="Demo accounts" gap>
+            <Item e:for={login of DEMO_LOGINS} variant="outline" size="xs">
+              <ItemMedia variant="avatar">
+                <PersonAvatar name={login.name} color={login.color} fallback={login.name[0]} size="sm"/>
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle>{login.name}</ItemTitle>
+                <ItemDescription class="signin-email">{login.email}</ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Button size="sm" variant="ghost" label={`Sign in as ${login.name}`} onclick={() => onUseLogin(form, login, next)}>Sign in →</Button>
+              </ItemActions>
+            </Item>
+          </ItemGroup>
         </section>
       </main>
     </AuthShell>
