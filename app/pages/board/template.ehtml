@@ -25,6 +25,13 @@ import {
   WIDTHS,
   zoomAt,
 } from "./canvas";
+import { PersonAvatar } from "#app/shared/templates/person-avatar";
+import { AvatarGroup } from "@elements/ui/avatar";
+import { Button } from "@elements/ui/button";
+import { Icon } from "@elements/ui/icon";
+import { Input } from "@elements/ui/input";
+import { Separator } from "@elements/ui/separator";
+import { ToggleGroup, ToggleGroupItem } from "@elements/ui/toggle-group";
 
 interface Env {
   boardId: string;
@@ -1067,13 +1074,6 @@ function presence(members: Member[], ui: BoardUi, me: Member) {
       <path e:case="arrow" d="M5 19 19 5m-8.5 0H19v8.5"/>
       <path e:case="text" d="M5 7V4.5h14V7M12 4.5v15m-3 0h6"/>
       <path e:case="eraser" d="M8 20h11M4.8 14.6l8.8-8.8a2 2 0 0 1 2.8 0l2.8 2.8a2 2 0 0 1 0 2.8L13 17.6 10 20H8.4Zm4.2-4.2 5.6 5.6"/>
-      <path e:case="undo" d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
-      <path e:case="redo" d="m15 14 5-5-5-5m5 5H9.5a5.5 5.5 0 0 0 0 11H13"/>
-      <path e:case="share" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>
-      <path e:case="check" d="m5 12.5 4.5 4.5L19 7.5"/>
-      <path e:case="minus" d="M6 12h12"/>
-      <path e:case="plus" d="M6 12h12M12 6v12"/>
-      <path e:case="fit" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
     </g>
   </svg>
 </ToolIcon>
@@ -1142,27 +1142,28 @@ function presence(members: Member[], ui: BoardUi, me: Member) {
               <circle cx="18" cy="17.5" r="1.6" fill="#ffd166"/>
             </svg>
           </a>
-          <input class="board-title"
+          <Input class="board-title"
                  value={ui.title}
-                 aria-label="Board name"
+                 attrs={{ "aria-label": "Board name" }}
                  onchange={() => onRename(ui, env)}
-                 onkeydown={(e) => onTitleKeyDown(e)}>
+                 onkeydown={(e) => onTitleKeyDown(e)}/>
         </div>
 
         <div class="board-bar-end row">
-          <div class="board-people" aria-label="People on this board">
-            <span e:for={p of presence(members, ui, me)}
-                  class={["board-person", !p.online && "is-away"]}
-                  style={{ background: p.color }}
-                  title={p.online ? `${p.name}, here now` : p.name}>{initials(p.name)}</span>
-          </div>
+          <AvatarGroup label="People on this board">
+            <PersonAvatar e:for={p of presence(members, ui, me)}
+                          name={p.name}
+                          color={p.color}
+                          fallback={initials(p.name)}
+                          size="sm"
+                          class={p.online ? "board-person" : "board-person is-away"}
+                          title={p.online ? `${p.name}, here now` : p.name}/>
+          </AvatarGroup>
           <span class="board-share-note">{ui.copied ? "Anyone with an account can open it" : ""}</span>
-          <button class={["is-sm", ui.copied ? "is-ghost" : "is-primary"]} aria-label="Copy share link" onclick={() => onShare(ui)}>
-            <span class="row is-xs">
-              <ToolIcon tool={ui.copied ? "check" : "share"}/>
-              <span class="board-share-label">{ui.copied ? "Link copied" : "Share"}</span>
-            </span>
-          </button>
+          <Button size="sm" variant={ui.copied ? "outline" : "primary"} label="Copy share link" onclick={() => onShare(ui)}>
+            <Icon name={ui.copied ? "check" : "link"}/>
+            <span class="board-share-label">{ui.copied ? "Link copied" : "Share"}</span>
+          </Button>
         </div>
       </header>
 
@@ -1221,51 +1222,56 @@ function presence(members: Member[], ui: BoardUi, me: Member) {
       </main>
 
       <div class="board-zoom row" style="position: fixed">
-        <button class="board-tool" aria-label="Zoom out" onclick={() => onZoom(ui, 1 / 1.25)}><ToolIcon tool="minus"/></button>
-        <button class="board-zoom-level" aria-label="Fit board to screen" onclick={() => onFit(shapes, ui)}>{Math.round(ui.camera.zoom * 100)}%</button>
-        <button class="board-tool" aria-label="Zoom in" onclick={() => onZoom(ui, 1.25)}><ToolIcon tool="plus"/></button>
+        <Button variant="ghost" size="sm" icon label="Zoom out" onclick={() => onZoom(ui, 1 / 1.25)}><Icon name="minus"/></Button>
+        <Button variant="ghost" size="sm" class="board-zoom-level" label="Fit board to screen" onclick={() => onFit(shapes, ui)}>{Math.round(ui.camera.zoom * 100)}%</Button>
+        <Button variant="ghost" size="sm" icon label="Zoom in" onclick={() => onZoom(ui, 1.25)}><Icon name="plus"/></Button>
       </div>
 
       <div class="board-dock" style="position: fixed">
         <div class="board-tools row" role="toolbar" aria-label="Drawing tools">
-          <div class="board-tool-group">
-            <button e:for={t of TOOLS}
-                    e:key={(t) => t.id}
-                    class={["board-tool", ui.tool === t.id && "is-active"]}
-                    title={`${t.label} (${t.key})`}
-                    aria-label={t.label}
-                    aria-pressed={ui.tool === t.id}
-                    onclick={() => onPickTool(ui, t.id)}><ToolIcon tool={t.id}/></button>
-          </div>
+          <ToggleGroup value={ui.tool}
+                       spacing={1}
+                       label="Tool"
+                       onValueChange={(v, d) => v ? onPickTool(ui, v as Tool) : d.cancel()}>
+            <ToggleGroupItem e:for={t of TOOLS}
+                             e:key={(t) => t.id}
+                             value={t.id}
+                             label={t.label}
+                             attrs={{ title: `${t.label} (${t.key})` }}><ToolIcon tool={t.id}/></ToggleGroupItem>
+          </ToggleGroup>
 
-          <span class="divider is-vertical"></span>
+          <Separator orientation="vertical" decorative/>
 
-          <div class="board-tool-group">
-            <button e:for={c of COLORS}
-                    e:key={(c) => c}
-                    class={["board-swatch", ui.color === c && "is-active"]}
-                    aria-label={`Color ${c}`}
-                    aria-pressed={ui.color === c}
-                    onclick={() => onPickColor(shapes, ui, c)}><span style={{ background: c }}></span></button>
-          </div>
+          <ToggleGroup value={ui.color}
+                       spacing={1}
+                       label="Color"
+                       onValueChange={(v, d) => v ? onPickColor(shapes, ui, v) : d.cancel()}>
+            <ToggleGroupItem e:for={c of COLORS}
+                             e:key={(c) => c}
+                             value={c}
+                             class="board-swatch"
+                             label={`Color ${c}`}><span style={{ background: c }}></span></ToggleGroupItem>
+          </ToggleGroup>
 
-          <span class="divider is-vertical"></span>
+          <Separator orientation="vertical" decorative/>
 
-          <div class="board-tool-group">
-            <button e:for={w of WIDTHS}
-                    e:key={(w) => w.value}
-                    class={["board-tool", "board-width", ui.strokeWidth === w.value && "is-active"]}
-                    title={w.label}
-                    aria-label={`${w.label} line`}
-                    aria-pressed={ui.strokeWidth === w.value}
-                    onclick={() => onPickWidth(shapes, ui, w.value)}><span style={{ height: `${w.value}px` }}></span></button>
-          </div>
+          <ToggleGroup value={String(ui.strokeWidth)}
+                       spacing={1}
+                       label="Line width"
+                       onValueChange={(v, d) => v ? onPickWidth(shapes, ui, Number(v)) : d.cancel()}>
+            <ToggleGroupItem e:for={w of WIDTHS}
+                             e:key={(w) => w.value}
+                             value={String(w.value)}
+                             class="board-width"
+                             label={`${w.label} line`}
+                             attrs={{ title: w.label }}><span style={{ height: `${w.value}px` }}></span></ToggleGroupItem>
+          </ToggleGroup>
 
-          <span class="divider is-vertical"></span>
+          <Separator orientation="vertical" decorative/>
 
-          <div class="board-tool-group">
-            <button class="board-tool" title="Undo (⌘Z)" aria-label="Undo" disabled={ui.undo.length === 0} onclick={() => onUndo(shapes, ui)}><ToolIcon tool="undo"/></button>
-            <button class="board-tool" title="Redo (⇧⌘Z)" aria-label="Redo" disabled={ui.redo.length === 0} onclick={() => onRedo(shapes, ui)}><ToolIcon tool="redo"/></button>
+          <div class="row is-xs">
+            <Button variant="ghost" icon label="Undo" attrs={{ title: "Undo (⌘Z)" }} disabled={ui.undo.length === 0} onclick={() => onUndo(shapes, ui)}><Icon name="undo" size={18}/></Button>
+            <Button variant="ghost" icon label="Redo" attrs={{ title: "Redo (⇧⌘Z)" }} disabled={ui.redo.length === 0} onclick={() => onRedo(shapes, ui)}><Icon name="redo" size={18}/></Button>
           </div>
         </div>
       </div>

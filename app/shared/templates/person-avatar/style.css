@@ -5,3 +5,9 @@
   color: var(--white);
   font-weight: var(--weight-semibold);
 }
+
+/* Two initials in an overlapped group: the size the group's own +N chip
+   uses, so the next avatar never covers a letter. */
+.avatar-group > .person-avatar .avatar-fallback {
+  font-size: calc(var(--avatar-size) * 0.34);
+}
