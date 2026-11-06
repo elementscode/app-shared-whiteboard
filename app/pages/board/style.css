@@ -47,16 +47,16 @@
 .board-title {
   width: min(22rem, 40vw);
   padding-inline: var(--space-2);
-  border-color: transparent;
   background: transparent;
   font-weight: var(--weight-semibold);
   font-size: var(--text-md);
-  box-shadow: none;
   text-overflow: ellipsis;
 }
 
-.board-title:hover {
-  border-color: var(--rule);
+/* The title reads as a heading until it is hovered or edited. */
+.board-title:not(:hover, :focus) {
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .board-bar-end {
