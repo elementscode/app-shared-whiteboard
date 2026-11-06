@@ -14,10 +14,16 @@
     --accent: var(--brand-600);
     --accent-deep: var(--brand-700);
     --accent-soft: var(--brand-50);
-    --accent-ink: #ffffff;
+    --accent-ink: var(--white);
     --accent-edge: var(--brand-200);
     --link-c: 0.123;
     --link-h: 300;
+
+    /* A board is paper in light and dark alike: the colors people drew
+       with were picked against it. */
+    --board-paper: oklch(0.985 0.004 90);
+    --board-dots: oklch(0.35 0.08 300 / 0.15);
+    --board-ink: oklch(0.25 0.008 260);
   }
 
   @media (prefers-color-scheme: dark) {

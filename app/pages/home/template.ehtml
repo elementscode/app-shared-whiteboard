@@ -3,6 +3,11 @@ import { redirect, session } from "@elements/app";
 import favicon from "#app/shared/assets/favicons/favicon.svg";
 import { Board, createBoard } from "#app/shared/services/boards";
 import { signout } from "#app/shared/services/auth";
+import { PersonAvatar } from "#app/shared/templates/person-avatar";
+import { Button } from "@elements/ui/button";
+import { Card, CardContent, CardDescription, CardTitle } from "@elements/ui/card";
+import { Empty } from "@elements/ui/empty";
+import { Input } from "@elements/ui/input";
 
 interface NewBoardForm {
   title: string;
@@ -71,9 +76,9 @@ function thumbnailUrl(board: Board): string {
         </a>
 
         <div class="boards-me row">
-          <span class="boards-avatar" style={{ background: userColor }}>{userName[0]}</span>
+          <PersonAvatar name={userName} color={userColor} fallback={userName[0]} size="sm"/>
           <span class="boards-name">{userName}</span>
-          <button class="is-ghost is-sm" onclick={() => onSignout()}>Sign out</button>
+          <Button variant="ghost" size="sm" onclick={() => onSignout()}>Sign out</Button>
         </div>
       </div>
     </header>
@@ -86,29 +91,29 @@ function thumbnailUrl(board: Board): string {
         </div>
 
         <form class="boards-new row" onsubmit={() => onSubmit(form)}>
-          <input value={form.title} placeholder="Name a new board" aria-label="New board name">
-          <button type="submit" class="is-primary">New board</button>
+          <Input value={form.title} placeholder="Name a new board" attrs={{ "aria-label": "New board name" }}/>
+          <Button type="submit" variant="primary">New board</Button>
         </form>
       </div>
 
       <ul e:if={boards.length > 0} class="boards-grid">
         <li e:for={board of boards}>
-          <a class="board-card" href={`/b/${board.id}`}>
-            <span class="board-thumb">
-              <img src={thumbnailUrl(board)} alt="" width="320" height="200" loading="lazy">
-            </span>
-            <div class="board-meta">
-              <h2>{board.title}</h2>
-              <p>{board.ownerName} · {board.memberCount} {board.memberCount === 1 ? "member" : "members"} · edited {timeAgo(new Date(board.updatedAt))}</p>
-            </div>
+          <a class="board-link" href={`/b/${board.id}`}>
+            <Card class="board-card" size="sm">
+              <img class="board-thumb" src={thumbnailUrl(board)} alt="" width="320" height="200" loading="lazy">
+              <CardContent class="stack is-xs">
+                <CardTitle level={2}>{board.title}</CardTitle>
+                <CardDescription>{board.ownerName} · {board.memberCount} {board.memberCount === 1 ? "member" : "members"} · edited {timeAgo(new Date(board.updatedAt))}</CardDescription>
+              </CardContent>
+            </Card>
           </a>
         </li>
       </ul>
 
-      <div e:else class="boards-empty stack is-sm">
-        <strong>No boards yet.</strong>
-        <span>Name one above, or open a link someone shared with you.</span>
-      </div>
+      <Empty e:else
+             variant="outline"
+             title="No boards yet."
+             description="Name one above, or open a link someone shared with you."/>
     </main>
   </body>
 </html>
