@@ -14,5 +14,5 @@ import { Avatar, type AvatarSize } from "@elements/ui/avatar";
           fallback={fallback}
           size={size}
           class={["person-avatar", class].filter(Boolean).join(" ")}
-          attrs={{ style: `--person-color: ${color}`, title: title || undefined }}/>
+          attrs={{ style: `--avatar-fallback-bg: ${color}; --avatar-fallback-ink: var(--white)`, title: title || undefined }}/>
 </PersonAvatar>
