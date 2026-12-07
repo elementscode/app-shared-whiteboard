@@ -1,4 +1,4 @@
-import { sql, session, AuthError } from "@elements/app";
+import { session, AuthError, db } from "@elements/app";
 
 export const MIN_PASSWORD = 8;
 
@@ -26,11 +26,9 @@ export function signin(email: string, password: string) {
     throw new AuthError("enter your email and password");
   }
 
-  let user = sql<User>(
-    `select id, name from users
+  let user = db.query<User>`select id, name from users
      where email = ${address}
-       and passwordHash = crypt(${password}, passwordHash)`,
-  ).first();
+       and passwordHash = crypt(${password}, passwordHash)`.first();
 
   if (!user) {
     throw new AuthError("invalid email or password");
@@ -56,20 +54,18 @@ export function signup(name: string, email: string, password: string) {
     throw new AuthError(`password must be at least ${MIN_PASSWORD} characters`);
   }
 
-  let taken = !sql(`select 1 from users where email = ${address}`).empty();
+  let taken = !db.query`select 1 from users where email = ${address}`.empty();
 
   if (taken) {
     throw new AuthError("that email is already registered");
   }
 
-  let count = sql<{ n: number }>(`select count(*)::int as n from users`).firstOrThrow().n;
+  let count = db.query<{ n: number }>`select count(*)::int as n from users`.firstOrThrow().n;
   let color = CURSOR_COLORS[count % CURSOR_COLORS.length];
 
-  let user = sql<{ id: string }>(
-    `insert into users (name, email, color, passwordHash)
+  let user = db.query<{ id: string }>`insert into users (name, email, color, passwordHash)
           values (${display}, ${address}, ${color}, crypt(${password}, genSalt('bf', 12)))
-     returning id`,
-  ).firstOrThrow();
+     returning id`.firstOrThrow();
 
   session.login({ userId: user.id, userName: display });
 }

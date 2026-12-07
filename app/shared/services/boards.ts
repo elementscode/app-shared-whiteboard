@@ -1,4 +1,4 @@
-import { Channel, ForbiddenError, LiveTable, session, sql } from "@elements/app";
+import { Channel, ForbiddenError, LiveTable, session, db } from "@elements/app";
 
 export type ShapeKind = "pen" | "note" | "rect" | "arrow" | "text";
 
@@ -60,7 +60,7 @@ export function isMember(boardId: string, userId: string): boolean {
     return true;
   }
 
-  let found = !sql(`select 1 from boardMembers where boardId = ${boardId} and userId = ${userId}`).empty();
+  let found = !db.query`select 1 from boardMembers where boardId = ${boardId} and userId = ${userId}`.empty();
   if (found) {
     memberCache.add(key);
   }
@@ -115,42 +115,34 @@ export let shapes: LiveTable<Shape> = new LiveTable<Shape>({
 
 /** Adds the user to the board, which is what opening a shared link does. */
 export function join(boardId: string, userId: string) {
-  sql(
-    `insert into boardMembers (boardId, userId)
+  db.query`insert into boardMembers (boardId, userId)
           values (${boardId}, ${userId})
-     on conflict do nothing`,
-  );
+     on conflict do nothing`;
 
   memberCache.add(`${boardId}:${userId}`);
 }
 
 export function listBoards(userId: string): Board[] {
-  return sql<Board>(
-    `select b.id, b.title, b.ownerId, u.name as ownerName, b.updatedAt,
+  return db.query<Board>`select b.id, b.title, b.ownerId, u.name as ownerName, b.updatedAt,
             (select count(*)::int from boardMembers m2 where m2.boardId = b.id) as memberCount
        from boards b
        join boardMembers m on m.boardId = b.id and m.userId = ${userId}
        join users u on u.id = b.ownerId
-      order by b.updatedAt desc`,
-  ).all();
+      order by b.updatedAt desc`.all();
 }
 
 export function listMembers(boardId: string): Member[] {
-  return sql<Member>(
-    `select u.id, u.name, u.color
+  return db.query<Member>`select u.id, u.name, u.color
        from boardMembers m
        join users u on u.id = m.userId
       where m.boardId = ${boardId}
-      order by m.createdAt`,
-  ).all();
+      order by m.createdAt`.all();
 }
 
 export function createBoard(title: string, userId: string): string {
   let name = title.trim() || "Untitled board";
 
-  let board = sql<{ id: string }>(
-    `insert into boards (title, ownerId) values (${name}, ${userId}) returning id`,
-  ).firstOrThrow();
+  let board = db.query<{ id: string }>`insert into boards (title, ownerId) values (${name}, ${userId}) returning id`.firstOrThrow();
 
   join(board.id, userId);
 
@@ -170,5 +162,5 @@ export function renameBoard(boardId: string, title: string) {
   requireMember(boardId);
 
   let name = title.trim() || "Untitled board";
-  sql(`update boards set title = ${name} where id = ${boardId}`);
+  db.query`update boards set title = ${name} where id = ${boardId}`;
 }

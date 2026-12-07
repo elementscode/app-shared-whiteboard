@@ -1,4 +1,4 @@
-import { test, assert, equal, session, sql } from "@elements/app";
+import { test, assert, equal, session, db } from "@elements/app";
 import { safeNext, signin, signup } from "./auth";
 
 async function message(fn: () => unknown): Promise<string> {
@@ -14,9 +14,7 @@ test("auth", () => {
   test("signup creates a user with a cursor color and signs them in", () => {
     signup("  Katherine Johnson ", "Kat@Example.com", "orbit-1962");
 
-    let user = sql<{ name: string; email: string; color: string }>(
-      `select name, email, color from users where email = 'kat@example.com'`,
-    ).firstOrThrow();
+    let user = db.query<{ name: string; email: string; color: string }>`select name, email, color from users where email = 'kat@example.com'`.firstOrThrow();
 
     equal(user.name, "Katherine Johnson");
     assert(/^#[0-9a-f]{6}$/.test(user.color), "color is a hex value");

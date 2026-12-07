@@ -1,4 +1,4 @@
-import { Request, Response, session, sql } from "@elements/app";
+import { Request, Response, session, db } from "@elements/app";
 import { isMember, Shape } from "#app/shared/services/boards";
 import { renderThumbnail } from "#app/shared/services/geometry";
 
@@ -16,7 +16,7 @@ export default function route(req: Request, res: Response) {
     return;
   }
 
-  let rows = sql<Shape>(`select * from shapes where boardId = ${boardId} and not deleted`).all();
+  let rows = db.query<Shape>`select * from shapes where boardId = ${boardId} and not deleted`.all();
 
   res.setHeader("Content-Type", "image/svg+xml");
   res.setHeader("Cache-Control", "private, max-age=31536000, immutable");
