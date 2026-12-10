@@ -1,12 +1,10 @@
 ![A shared whiteboard with live cursors, built by Claude Code on Elements: a sprint retro board of sticky notes in three columns, with Grace's live cursor underlining a note mid-stroke and Alan's named cursor beside the circled action items.](https://elements.dev/demos/01a0f3cc-bac6-7c63-807c-cad09fc8582f/poster?v=f6d2223845f3)
 
-# A shared whiteboard with live cursors, built by Claude Code on Elements
+# Build your own shared whiteboard
 
-> Sketchmoor is a full-stack app built with Claude Code on Elements.
+This repo is a finished shared whiteboard, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
 
-Sticky notes, pen, shapes and arrows on shared boards, with named live cursors, real-time edits and per-person undo.
-
-Use this demo as inspiration, or as the starting point for your own app. Your agent creates a new app with this one as the scaffold, and you prompt it to add whatever features you want. The [demo page](https://elements.dev/demos/01a0f3cc-bac6-7c63-807c-cad09fc8582f) has the prompt that built this app.
+Sticky notes, pen, shapes and arrows on shared boards, with named live cursors, real-time edits and per-person undo. The [demo page](https://elements.dev/demos/01a0f3cc-bac6-7c63-807c-cad09fc8582f) has the prompt that built this app. The source is MIT licensed.
 
 ## Run it on your machine
 
