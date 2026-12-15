@@ -54,8 +54,8 @@ function onUseLogin(form: SigninForm, login: DemoLogin, next: string) {
   private form: SigninForm = { email: "", password: "", error: "" },
 )>
   <head>
-    <title>Sign in · sketchmoor</title>
-    <meta name="description" content="Sign in to sketchmoor, a shared whiteboard.">
+    <title>Sign in · Shared Whiteboard</title>
+    <meta name="description" content="Sign in to Shared Whiteboard.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

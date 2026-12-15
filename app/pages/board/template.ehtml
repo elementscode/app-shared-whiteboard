@@ -103,7 +103,7 @@ function flushOutbox() {
   try {
     emit(events);
   } catch (err) {
-    console.warn("sketchmoor: live update not sent", err);
+    console.warn("Shared Whiteboard: live update not sent", err);
   }
 }
 
@@ -913,7 +913,7 @@ function onInit(listener: Listener<BoardEvent>, shapes: LiveView<Shape>, ui: Boa
 
 function onRename(ui: BoardUi, env: Env) {
   renameBoard(env.boardId, ui.title);
-  document.title = `${ui.title} · sketchmoor`;
+  document.title = `${ui.title} · Shared Whiteboard`;
 }
 
 function onTitleKeyDown(e: KeyboardEvent) {
@@ -1127,8 +1127,8 @@ function presence(members: Member[], ui: BoardUi, me: Member) {
   },
 ) oninit={() => onInit(listener, shapes, ui)}>
   <head>
-    <title>{board.title} · sketchmoor</title>
-    <meta name="description" content="A shared sketchmoor board.">
+    <title>{board.title} · Shared Whiteboard</title>
+    <meta name="description" content="A shared whiteboard board.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
@@ -1136,10 +1136,9 @@ function presence(members: Member[], ui: BoardUi, me: Member) {
       <header class="board-bar row">
         <div class="board-bar-start row">
           <a class="board-home" href="/" aria-label="All boards">
-            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-              <rect width="24" height="24" rx="5" fill="#6f3fa8"/>
-              <path d="M5 15.5c2-4 3.5-6 5-6s1 5 3 5 2.5-5 4.5-7" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <circle cx="18" cy="17.5" r="1.6" fill="#ffd166"/>
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--accent)">
+              <rect width="24" height="24" rx="4.5" fill="currentColor"/>
+              <path d="M9.5 6.6 L15.1 12 L9.5 17.4" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </svg>
           </a>
           <Input class="board-title"

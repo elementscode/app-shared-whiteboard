@@ -31,8 +31,8 @@ function onSubmit(form: SignupForm, next: string) {
   private form: SignupForm = { name: "", email: "", password: "", error: "" },
 )>
   <head>
-    <title>Create an account · sketchmoor</title>
-    <meta name="description" content="Create a sketchmoor account.">
+    <title>Create an account · Shared Whiteboard</title>
+    <meta name="description" content="Create a Shared Whiteboard account.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

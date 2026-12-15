@@ -1,0 +1,82 @@
+{
+  "app": "sketchmoor",
+  "slug": "shared-whiteboard",
+  "name": "Shared Whiteboard",
+  "kind": "shared whiteboard",
+  "lede": "An open source shared whiteboard for a team, with sticky notes, pen and shapes, named cursors and undo for each person. You customize the shared whiteboard with your AI agent as your team's needs change.",
+  "features": [
+    {
+      "title": "Boards",
+      "text": "Each person sees a list of the boards they made and the boards shared with them, with a preview of each board. A new board starts from a name typed into the list page."
+    },
+    {
+      "title": "Drawing tools",
+      "text": "Draw with the pen, place sticky notes, rectangles, arrows and text, and erase any of them. Each tool has a keyboard shortcut."
+    },
+    {
+      "title": "Colors and line widths",
+      "text": "Pick a color and a line width from the toolbar. Picking a color while a shape is selected changes the color of that shape."
+    },
+    {
+      "title": "Live cursors",
+      "text": "Each person on a board sees the other people's named cursors move, and sees a stroke appear while another person draws it."
+    },
+    {
+      "title": "Undo and redo",
+      "text": "Undo and redo step back through the changes the person made, and leave the changes of other people alone."
+    },
+    {
+      "title": "Share link",
+      "text": "The Share button copies a link to the board. Anyone with an account can open the link and join the board."
+    }
+  ],
+  "shots": [
+    {
+      "key": "boards",
+      "label": "Boards",
+      "text": "The list of boards for the signed-in person, each with a preview, its owner, its member count and when it was last edited."
+    },
+    {
+      "key": "retro",
+      "label": "Retro board",
+      "text": "A sprint retro of sticky notes in three columns, with the avatars of the people on the board and the toolbar below."
+    },
+    {
+      "key": "architecture",
+      "label": "Diagram",
+      "text": "A checkout architecture diagram of rectangles, arrows, text and notes, with a hand-drawn circle around one box."
+    },
+    {
+      "key": "drawing",
+      "label": "Drawing",
+      "text": "The rectangle tool selected on the checkout diagram, with a new rectangle being dragged out and the tool hint shown at the top."
+    }
+  ],
+  "requests": [
+    "Add a comment thread to each sticky note, and show the number of comments on the note.",
+    "Add an export button that saves the board as a PNG image.",
+    "Let the board owner lock a board so that other people can look at it but cannot change it."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "The shapes on a board are a live table, so a shape one person adds or moves appears on the screens of the other people on the board."
+    },
+    {
+      "title": "Channels",
+      "text": "A channel carries the named cursors, the strokes in progress and the presence avatars between the people on a board."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Accounts with a name, an email and a password, and a session that keeps the person signed in."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly, such as the functions that create a board and rename it."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample boards, and the build applies each file."
+    }
+  ]
+}

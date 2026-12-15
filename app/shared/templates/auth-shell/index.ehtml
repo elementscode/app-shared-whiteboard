@@ -4,12 +4,11 @@ import "./style.css";
   <div class="auth-shell">
     <aside class="auth-art" aria-hidden="true">
       <div class="auth-brand row">
-        <svg width="28" height="28" viewBox="0 0 24 24">
-          <rect width="24" height="24" rx="5" fill="#8e5bd0"/>
-          <path d="M5 15.5c2-4 3.5-6 5-6s1 5 3 5 2.5-5 4.5-7" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <circle cx="18" cy="17.5" r="1.6" fill="#ffd166"/>
+        <svg width="28" height="28" viewBox="0 0 24 24" style="color: #fff">
+          <rect width="24" height="24" rx="4.5" fill="currentColor"/>
+          <path d="M9.5 6.6 L15.1 12 L9.5 17.4" stroke="#2a5fd6" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </svg>
-        sketchmoor
+        Shared Whiteboard
       </div>
 
       <svg class="auth-sketch" width="600" height="400" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet">

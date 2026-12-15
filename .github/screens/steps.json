@@ -1,0 +1,50 @@
+{
+  "base": "http://localhost:4145",
+  "out": "/Users/cmather/elements/projects/demos/_shots/shared-whiteboard",
+  "debugPort": 9445,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "type": "input[name=email]",
+      "text": "ada@sketchmoor.dev"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "sketchmoor"
+    },
+    {
+      "click": "button[type=submit]",
+      "settle": 2000
+    },
+    {
+      "goto": "/",
+      "settle": 2500
+    },
+    {
+      "shot": "boards"
+    },
+    {
+      "goto": "/b/0192f000-0000-7000-8000-0000000b0001",
+      "settle": 3500
+    },
+    {
+      "shot": "retro"
+    },
+    {
+      "goto": "/b/0192f000-0000-7000-8000-0000000b0002",
+      "settle": 3500
+    },
+    {
+      "shot": "architecture"
+    },
+    {
+      "eval": "(() => { const s = document.querySelector('.board-surface'); s.setPointerCapture = () => {}; s.hasPointerCapture = () => true;\ndocument.querySelector('[title^=\"Rectangle\"]').click();\nconst f = (t, x, y) => s.dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'mouse', isPrimary: true, button: 0, buttons: 1, clientX: x, clientY: y, bubbles: true }));\nf('pointerdown', 110, 600); f('pointermove', 250, 660); f('pointermove', 420, 730); return 1; })()",
+      "settle": 800
+    },
+    {
+      "shot": "drawing"
+    }
+  ]
+}
