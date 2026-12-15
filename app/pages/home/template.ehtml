@@ -90,7 +90,7 @@ function thumbnailUrl(board: Board): string {
         </div>
 
         <form class="boards-new row" onsubmit={() => onSubmit(form)}>
-          <Input value={form.title} placeholder="Name a new board" attrs={{ "aria-label": "New board name" }}/>
+          <Input value={form.title} placeholder="Name a new board" aria-label="New board name"/>
           <Button type="submit" variant="primary">New board</Button>
         </form>
       </div>

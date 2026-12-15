@@ -1143,7 +1143,7 @@ function presence(members: Member[], ui: BoardUi, me: Member) {
           </a>
           <Input class="board-title"
                  value={ui.title}
-                 attrs={{ "aria-label": "Board name" }}
+                 aria-label="Board name"
                  onchange={() => onRename(ui, env)}
                  onkeydown={(e) => onTitleKeyDown(e)}/>
         </div>
@@ -1236,7 +1236,7 @@ function presence(members: Member[], ui: BoardUi, me: Member) {
                              e:key={(t) => t.id}
                              value={t.id}
                              label={t.label}
-                             attrs={{ title: `${t.label} (${t.key})` }}><ToolIcon tool={t.id}/></ToggleGroupItem>
+                             title={`${t.label} (${t.key})`}><ToolIcon tool={t.id}/></ToggleGroupItem>
           </ToggleGroup>
 
           <Separator orientation="vertical" decorative/>
@@ -1263,14 +1263,14 @@ function presence(members: Member[], ui: BoardUi, me: Member) {
                              value={String(w.value)}
                              class="board-width"
                              label={`${w.label} line`}
-                             attrs={{ title: w.label }}><span style={{ height: `${w.value}px` }}></span></ToggleGroupItem>
+                             title={w.label}><span style={{ height: `${w.value}px` }}></span></ToggleGroupItem>
           </ToggleGroup>
 
           <Separator orientation="vertical" decorative/>
 
           <div class="row is-xs">
-            <Button variant="ghost" icon label="Undo" attrs={{ title: "Undo (⌘Z)" }} disabled={ui.undo.length === 0} onclick={() => onUndo(shapes, ui)}><Icon name="undo" size={18}/></Button>
-            <Button variant="ghost" icon label="Redo" attrs={{ title: "Redo (⇧⌘Z)" }} disabled={ui.redo.length === 0} onclick={() => onRedo(shapes, ui)}><Icon name="redo" size={18}/></Button>
+            <Button variant="ghost" icon label="Undo" title="Undo (⌘Z)" disabled={ui.undo.length === 0} onclick={() => onUndo(shapes, ui)}><Icon name="undo" size={18}/></Button>
+            <Button variant="ghost" icon label="Redo" title="Redo (⇧⌘Z)" disabled={ui.redo.length === 0} onclick={() => onRedo(shapes, ui)}><Icon name="redo" size={18}/></Button>
           </div>
         </div>
       </div>
