@@ -25,12 +25,12 @@ interface DemoLogin {
 }
 
 /** The accounts the demo seed creates. They share one password. */
-export const DEMO_PASSWORD = "sketchmoor";
+export const DEMO_PASSWORD = "demo1234";
 
 export const DEMO_LOGINS: DemoLogin[] = [
-  { id: "ada", name: "Ada Lovelace", email: "ada@sketchmoor.dev", color: "#e5484d" },
-  { id: "grace", name: "Grace Hopper", email: "grace@sketchmoor.dev", color: "#0090ff" },
-  { id: "alan", name: "Alan Turing", email: "alan@sketchmoor.dev", color: "#30a46c" },
+  { id: "ada", name: "Ada Lovelace", email: "ada@example.com", color: "#e5484d" },
+  { id: "grace", name: "Grace Hopper", email: "grace@example.com", color: "#0090ff" },
+  { id: "alan", name: "Alan Turing", email: "alan@example.com", color: "#30a46c" },
 ];
 
 function onSubmit(form: SigninForm, next: string) {
@@ -72,7 +72,7 @@ function onUseLogin(form: SigninForm, login: DemoLogin, next: string) {
             <Input type="email"
                    name="email"
                    value={form.email}
-                   placeholder="ada@sketchmoor.dev"
+                   placeholder="ada@example.com"
                    required
                    attrs={{ autocomplete: "email", autocapitalize: "none", spellcheck: "false" }}/>
           </Field>

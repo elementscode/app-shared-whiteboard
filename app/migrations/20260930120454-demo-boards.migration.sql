@@ -1,11 +1,11 @@
--- Three demo accounts, all with the password "sketchmoor", and two boards
+-- Three demo accounts, all with the password "demo1234", and two boards
 -- they share: a sprint retro of sticky notes and an architecture sketch.
 -- The ids are fixed so a link to a demo board keeps working after a reset.
 
 insert into users (id, email, name, color, passwordHash) values
-  ('0192f000-0000-7000-8000-00000000a001', 'ada@sketchmoor.dev', 'Ada Lovelace', '#e5484d', crypt('sketchmoor', genSalt('bf', 12))),
-  ('0192f000-0000-7000-8000-00000000a002', 'grace@sketchmoor.dev', 'Grace Hopper', '#0090ff', crypt('sketchmoor', genSalt('bf', 12))),
-  ('0192f000-0000-7000-8000-00000000a003', 'alan@sketchmoor.dev', 'Alan Turing', '#30a46c', crypt('sketchmoor', genSalt('bf', 12)));
+  ('0192f000-0000-7000-8000-00000000a001', 'ada@example.com', 'Ada Lovelace', '#e5484d', crypt('demo1234', genSalt('bf', 12))),
+  ('0192f000-0000-7000-8000-00000000a002', 'grace@example.com', 'Grace Hopper', '#0090ff', crypt('demo1234', genSalt('bf', 12))),
+  ('0192f000-0000-7000-8000-00000000a003', 'alan@example.com', 'Alan Turing', '#30a46c', crypt('demo1234', genSalt('bf', 12)));
 
 insert into boards (id, title, ownerId) values
   ('0192f000-0000-7000-8000-0000000b0001', 'Sprint 14 retro', '0192f000-0000-7000-8000-00000000a001'),

@@ -1,18 +1,17 @@
 {
-  "base": "http://localhost:4145",
-  "out": "/Users/cmather/elements/projects/demos/_shots/shared-whiteboard",
-  "debugPort": 9445,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
     },
     {
       "type": "input[name=email]",
-      "text": "ada@sketchmoor.dev"
+      "text": "ada@example.com"
     },
     {
       "type": "input[name=password]",
-      "text": "sketchmoor"
+      "text": "demo1234"
     },
     {
       "click": "button[type=submit]",
