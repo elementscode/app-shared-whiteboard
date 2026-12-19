@@ -50,7 +50,7 @@ function onSubmit(form: SignupForm, next: string) {
                    value={form.name}
                    placeholder="Ada Lovelace"
                    required
-                   attrs={{ autocomplete: "name" }}/>
+                   autocomplete="name"/>
           </Field>
 
           <Field label="Email">
@@ -59,7 +59,7 @@ function onSubmit(form: SignupForm, next: string) {
                    value={form.email}
                    placeholder="ada@example.com"
                    required
-                   attrs={{ autocomplete: "email", autocapitalize: "none", spellcheck: "false" }}/>
+                   autocomplete="email" autocapitalize="none" spellcheck="false"/>
           </Field>
 
           <Field label="Password" description={`At least ${MIN_PASSWORD} characters.`}>
@@ -67,7 +67,7 @@ function onSubmit(form: SignupForm, next: string) {
                    name="password"
                    value={form.password}
                    required
-                   attrs={{ autocomplete: "new-password", minlength: MIN_PASSWORD }}/>
+                   autocomplete="new-password" minlength={MIN_PASSWORD}/>
           </Field>
 
           <Button type="submit" variant="primary" block>Create account</Button>
